@@ -1,0 +1,14 @@
+1. Update the version to `x.y.z` where needed (currently a manual process):
+    * At the time of writing, these are the only files:
+        1. CMakeLists.txt
+        2. package/abrt-java-connector.spec
+    * `x = x + 1; y = 0; z = 0` for __major__ releases (significant changes/new features, backwards compatibility is essentially broken)
+    * `y = y + 1; z = 0` for __minor__ releases (backwards-compatible changes/features)
+    * `z = z + 1` for __bug-fix__ releases (no changes besides bug fixes)
+2. Run `git push <remote>` and `git push <remote> <new-version>`
+3. Publish a new release for the tag in https://github.com/abrt/abrt-java-connector/releases/new
+4. Packit-as-a-Service should create a PR in dist-git (https://src.fedoraproject.org/rpms/abrt-java-connector) for all active branches, review and merge them
+5. Build packages for Fedora:  
+    `$ packit build --dist-git-branch f31,f32,master` (update branch names as needed)
+6. Create an update in Bodhi:  
+    `$ packit create-update --dist-git-branch f31,f32,master …` (update branch names and pass other arguments as needed, e.g. `--update-notes` and `--update-type`)
